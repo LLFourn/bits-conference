@@ -1,0 +1,177 @@
+:root {
+  --paper: #f5efe8;
+  --surface: #fbf8f3;
+  --ink: #1f2c35;
+  --muted: #55626b;
+  --rule: #d8d0c4;
+  --blue: #24506b;
+  --orange: #b4540a;
+  --mist: #dfe6e8;
+  --band: #24506b;
+  --band-ink: #f5efe8;
+  --ph-bg: #fff1a8;
+  --ph-ink: #5a4700;
+  --tag-bg: #e6e0f1;
+  --tag-ink: #45306e;
+  --display: "DIN Condensed", "Bahnschrift Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  --measure: 38rem;
+  --accent: var(--blue);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141a1e; --surface: #1a2227; --ink: #e8e3da; --muted: #a3aab0; --rule: #2e3940;
+    --blue: #8fbfdc; --orange: #f08a3c; --mist: #1c2a32; --band: #1d3a4d; --band-ink: #f5efe8;
+    --ph-bg: #4a3f0c; --ph-ink: #fff0a6; --tag-bg: #2f2442; --tag-ink: #d9c6f5;
+  }
+}
+body.implementation { --accent: var(--orange); }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 var(--body); }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible, .button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 2px; }
+p { margin: 0 0 1em; }
+.wrap { width: min(72rem, 100% - 32px); margin-inline: auto; }
+
+.draftbar { background: #1f2c35; color: #e8e3da; font-size: 13px; line-height: 1.4; padding: 7px 0; }
+.draftbar .wrap { display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: space-between; }
+
+/* The plate is a printed drawing, so it keeps its paper colours in dark mode too. */
+.plate { background: #f5efe8; color: #1f2c35; }
+.plate nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; flex-wrap: wrap; }
+.brand { display: inline-block; font: 700 2.25rem/1 var(--display); letter-spacing: .04em; text-decoration: none; }
+.plate nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font: 1.3rem/1 var(--display); }
+.plate nav a { text-decoration: none; color: #1f2c35; padding-block: 4px; border-bottom: 2px solid transparent; }
+.plate nav a:hover, .plate nav a[aria-current="page"] { border-bottom-color: currentColor; }
+
+.hero-text { position: relative; z-index: 1; padding-top: clamp(12px, 3vw, 36px); }
+.mark { margin: 0; font: clamp(6.5rem, 25vw, 20rem)/.74 var(--display); color: #24506b; letter-spacing: .01em; }
+.mark .full { display: block; font-size: clamp(1.25rem, 2.9vw, 2.3rem); line-height: 1.1; color: #1f2c35; letter-spacing: .03em; margin-top: .2em; }
+.tagline { text-shadow: 0 0 3px #f5efe8, 0 0 8px #f5efe8, 0 0 14px #f5efe8; margin: .4em 0 .6em; font-size: clamp(1.25rem, 2.3vw, 1.7rem); line-height: 1.3; max-width: 30ch; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 4px; }
+.plate .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.plate-img { display: block; width: 100%; height: auto; margin-top: clamp(-300px, -22vw, -60px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%); mask-image: linear-gradient(to bottom, transparent 0, #000 24%); }
+.plate-note { font: italic 13px/1.4 var(--body); color: #55626b; padding: 6px 0 14px; }
+.plate-note a { color: #24506b; }
+
+.button { display: inline-block; font: 1.45rem/1 var(--display); letter-spacing: .02em; text-decoration: none; padding: 14px 22px 10px; border-radius: 3px; background: #b4540a; color: #f5efe8; border: 2px solid #b4540a; }
+.button:hover { background: #8f4208; border-color: #8f4208; }
+.button.quiet { background: transparent; color: inherit; border-color: currentColor; }
+
+.ph { display: inline-block; background: var(--ph-bg); color: var(--ph-ink); font: 1rem/1.3 var(--display); letter-spacing: .02em; padding: 4px 8px 2px; border-radius: 3px; border: 1px dashed currentColor; }
+.plate .ph { background: #fff1a8; color: #5a4700; }
+.tag { display: inline-block; background: var(--tag-bg); color: var(--tag-ink); font: .95rem/1.3 var(--display); letter-spacing: .02em; padding: 3px 7px 1px; border-radius: 3px; margin-right: 8px; vertical-align: 2px; }
+.tag.owner { background: var(--orange); color: #fff; }
+
+main section { padding-block: clamp(40px, 6vw, 72px); }
+main section + section { border-top: 1px solid var(--rule); }
+h2 { font: clamp(2.2rem, 5vw, 3.4rem)/.95 var(--display); margin: 0 0 .5em; letter-spacing: .01em; }
+h3 { font: clamp(1.6rem, 3vw, 2.1rem)/1 var(--display); margin: 0 0 .45em; letter-spacing: .01em; }
+.prose { max-width: var(--measure); }
+.lede { font-size: 1.15rem; max-width: var(--measure); }
+.caveat { font-style: italic; color: var(--muted); }
+
+/* Both landing introductions share a reading width so moving between sections feels consistent. */
+#about .prose, #about .lede, #contribute > .lede { max-width: 48rem; }
+main #about { padding-bottom: clamp(28px, 3vw, 42px); }
+main #contribute { padding-top: clamp(28px, 3vw, 42px); }
+
+/* One deck spans both banks: the two categories are halves of one structure. */
+.banks { display: grid; grid-template-columns: 1fr 1fr; border-top: 3px solid var(--ink); margin-top: 28px; }
+.bank { padding: 26px clamp(18px, 3vw, 34px) 30px; border-top: 8px solid; }
+.bank.theory { background: var(--mist); border-top-color: var(--blue); }
+.bank.impl { background: var(--surface); border-top-color: var(--orange); }
+.bank h3 { margin-bottom: .2em; }
+.bank .sub { color: var(--muted); font-style: italic; margin-bottom: .8em; }
+.bank .go { font: 1.35rem/1.2 var(--display); letter-spacing: .02em; }
+.bank.theory .go { color: var(--blue); } .bank.impl .go { color: var(--orange); }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 56px; }
+.pair ul, .steps ul { padding-left: 1.1em; margin: 0; }
+.pair li, .steps ul li { margin-bottom: .6em; }
+
+.closing { background: var(--band); color: var(--band-ink); padding-block: clamp(48px, 7vw, 88px); }
+.closing h2 { font-size: clamp(3rem, 9vw, 6.5rem); }
+.closing p { max-width: var(--measure); font-size: 1.15rem; }
+.closing .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 18px; }
+.closing .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.closing .ph { background: #fff1a8; color: #5a4700; }
+.closing a:focus-visible { outline-color: #fff1a8; }
+
+/* Category pages */
+.band { background: #f5efe8; }
+/* Each category page shows its own bank of the bridge: surveying for theory, steel for implementation. */
+/* The original bank crop, extended upward: the band grows by the nav's height and the image keeps its bottom edge, so the drawing carries on up behind the nav instead of stopping under it. */
+.plate nav { position: relative; z-index: 2; }
+.band {
+  --base: clamp(200px, 32vw, 400px);
+  --lift: clamp(64px, 7vw, 84px);
+  --img-w: max(170vw, 900px);
+  margin-top: calc(-1 * var(--lift));
+  height: calc(var(--base) + var(--lift));
+  background: #f5efe8 url("brand/themes-r2/R3-bridge-on-the-curve.webp") no-repeat;
+  background-size: var(--img-w) auto;
+  /* Fades out under the nav so the menu reads cleanly; the drawing still runs on up rather than stopping at an edge. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 calc(var(--lift) * 1.8));
+  mask-image: linear-gradient(to bottom, transparent 0, #000 calc(var(--lift) * 1.8));
+}
+/* 0.38 = 1 - 0.62, the original vertical position, re-expressed from the bottom so the lift adds image above rather than shifting it. */
+.implementation .band { background-position: right 0 bottom calc(0.38 * (var(--base) - var(--img-w) * 2 / 3)); }
+.theory .band { background-position: left 0 bottom calc(0.38 * (var(--base) - var(--img-w) * 2 / 3)); }
+.page-title { padding-top: clamp(28px, 4vw, 48px); }
+.page-title h1 { font: clamp(3.2rem, 10vw, 7.5rem)/.85 var(--display); color: var(--accent); margin: 0 0 .25em; letter-spacing: .01em; }
+.page-title .sub { font-size: clamp(1.15rem, 2vw, 1.4rem); color: var(--muted); max-width: var(--measure); }
+blockquote.pitch { margin: 0 0 .8em; font: clamp(1.8rem, 3.6vw, 2.6rem)/1.05 var(--display); color: var(--accent); max-width: 22ch; }
+
+.examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0; border-top: 1px solid var(--rule); margin-top: 18px; }
+.examples > div { padding: 18px 22px 8px 0; border-bottom: 1px solid var(--rule); }
+.examples h3 { font-size: 1.35rem; color: var(--accent); }
+
+/* Submitting is a real sequence: prepare, package, submit, review, present. */
+ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 24px 0 0; max-width: 46rem; }
+ol.steps > li { counter-increment: step; display: grid; grid-template-columns: 3.2rem 1fr; gap: 0 18px; padding: 20px 0; border-top: 1px solid var(--rule); }
+ol.steps > li::before { content: counter(step); font: 3rem/.9 var(--display); color: var(--accent); }
+ol.steps h3 { font-size: 1.6rem; }
+ol.steps ol { padding-left: 1.2em; margin: .4em 0 0; }
+
+footer { padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+footer code { font-size: 13px; }
+
+@media (max-width: 720px) {
+  body { font-size: 17px; }
+  .plate-img { margin-top: -8vw; }
+  .mark { font-size: 31vw; }
+  .banks, .pair { grid-template-columns: 1fr; }
+  .plate nav ul { gap: 16px; font-size: 1.15rem; }
+}
+
+/* The systems list is there to make readers recognise something they could present, so it is the page's loudest section after the title. */
+#examples.wrap { background: var(--surface); border-top: 8px solid var(--accent); padding-inline: clamp(18px, 3vw, 34px); margin-block: 8px; }
+body.implementation #examples .examples { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); border-top: 0; gap: 0 28px; }
+body.implementation #examples .examples > div { padding: 16px 0 6px; }
+body.implementation #examples h3 { font-size: clamp(1.6rem, 2.6vw, 2rem); color: var(--accent); margin-bottom: .25em; }
+
+/* Submission form */
+.form-section { padding-top: 8px; }
+.submission, .preview { max-width: 40rem; }
+.field { margin: 0 0 22px; border: 0; padding: 0; }
+.field label, .field legend { display: block; font: 1.35rem/1.2 var(--display); letter-spacing: .01em; margin-bottom: 6px; }
+.optional { font: italic .95rem/1 var(--body); color: var(--muted); letter-spacing: 0; }
+.hint { margin: 0 0 8px; color: var(--muted); font-size: .95rem; }
+.field input[type=text], .field input[type=email], .field textarea { width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 3px; padding: 10px 12px; }
+.field textarea { resize: vertical; min-height: 12rem; line-height: 1.5; }
+.field input:focus-visible, .field textarea:focus-visible, .lengths input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.field [aria-invalid="true"] { border-color: #b3261e; }
+.error { color: #b3261e; margin: 6px 0 0; font-size: .95rem; min-height: 0; }
+@media (prefers-color-scheme: dark) { .error { color: #ff8a80; } .field [aria-invalid="true"] { border-color: #ff8a80; } }
+.pair-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.lengths { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.lengths label { font: 1rem/1.4 var(--body); display: flex; align-items: center; gap: 6px; margin: 0; }
+.preview dl { display: grid; grid-template-columns: 9rem 1fr; gap: 10px 18px; margin: 0 0 18px; }
+.preview dt { font: 1.15rem/1.3 var(--display); color: var(--accent); }
+.preview dd { margin: 0; overflow-wrap: anywhere; }
+.preview .about { white-space: pre-wrap; }
+@media (max-width: 720px) { .pair-fields, .preview dl { grid-template-columns: 1fr; } }

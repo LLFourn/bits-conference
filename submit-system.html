@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit a system or tool — BITS</title>
+<link rel="icon" type="image/svg+xml" href="brand/bits-text.svg">
+<link rel="stylesheet" href="style.css?v=bits-wordmark">
+</head>
+<body class="implementation">
+<div class="plate">
+<nav><div class="wrap">
+  <a class="brand" href="index.html" aria-label="BITS home">BITS</a>
+  <ul>
+    <li><a href="index.html">About</a></li>
+    <li><a href="theory.html">Theory</a></li>
+    <li><a href="implementation.html" aria-current="page">Engineering</a></li>
+  </ul>
+</div></nav>
+<div class="band" role="img" aria-label="Detail of the BITS bridge drawing"></div>
+</div>
+<main>
+  <header class="wrap page-title">
+    <h1>Submit a system or tool</h1>
+    <p class="sub">A slide presentation of a Bitcoin system, or a single subsystem of one. <a href="implementation.html">What's involved</a></p>
+  </header>
+
+  <section class="wrap form-section">
+    <form id="submission" class="submission" novalidate>
+      <div class="field">
+        <label for="title">Presentation title</label>
+        <input id="title" name="title" type="text" required autocomplete="off">
+        <p class="error" id="title-error" aria-live="polite"></p>
+      </div>
+      <div class="field pair-fields">
+        <div>
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" required autocomplete="name">
+          <p class="error" id="name-error" aria-live="polite"></p>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email">
+          <p class="error" id="email-error" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="repo">Open-source repository</label>
+        <p class="hint" id="repo-hint">A URL the source can be cloned from, such as <code>https://github.com/org/project</code>.</p>
+        <input id="repo" name="repo" type="text" inputmode="url" required aria-describedby="repo-hint" autocomplete="off" spellcheck="false">
+        <p class="error" id="repo-error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="about">What do you want to present, and why is it worth understanding?</label>
+        <p class="hint" id="about-hint">The whole system or a single subsystem. Say which, and what makes it valuable for attendees to understand. Write it in your own words.</p>
+        <textarea id="about" name="about" rows="9" required aria-describedby="about-hint"></textarea>
+        <p class="error" id="about-error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="questions">Research problems or open questions identified during the implementation <span class="optional">(optional)</span></label>
+        <textarea id="questions" name="questions" rows="5"></textarea>
+      </div>
+      <fieldset class="field" id="length-group" aria-describedby="length-error">
+        <legend id="length-legend">Requested length</legend>
+        <div class="lengths" role="radiogroup" aria-labelledby="length-legend">
+          <label><input type="radio" name="length" value="20" required> 20 min</label>
+          <label><input type="radio" name="length" value="25"> 25 min</label>
+          <label><input type="radio" name="length" value="30"> 30 min</label>
+          <label><input type="radio" name="length" value="35"> 35 min</label>
+          <label><input type="radio" name="length" value="40"> 40 min</label>
+        </div>
+        <p class="error" id="length-error" aria-live="polite"></p>
+      </fieldset>
+      <button class="button" type="submit">Preview submission</button>
+    </form>
+
+    <section class="preview" id="preview" hidden tabindex="-1" aria-labelledby="preview-title">
+      <h2 id="preview-title">Your submission</h2>
+      <dl>
+        <dt>Title</dt><dd data-k="title"></dd>
+        <dt>Presenter</dt><dd data-k="presenter"></dd>
+        <dt>Repository</dt><dd data-k="repo"></dd>
+        <dt>Length</dt><dd data-k="length"></dd>
+        <dt>What and why</dt><dd data-k="about" class="about"></dd>
+        <dt data-k-label="questions">Open questions</dt><dd data-k="questions" class="about"></dd>
+      </dl>
+      <p>Submissions open <span class="ph">[Date: TBA]</span>.</p>
+      <button class="button quiet" type="button" id="edit">Edit</button>
+    </section>
+  </section>
+</main>
+
+<script>
+(() => {
+  const form = document.getElementById("submission");
+  const preview = document.getElementById("preview");
+  // A cloneable remote: web URLs or the two SSH forms git accepts.
+  const REPO = /^(https?:\/\/[^\s/]+\/\S+|ssh:\/\/\S+|[\w.-]+@[\w.-]+:\S+)$/;
+  const msg = {
+    title: (v) => v ? "" : "Give the presentation a title.",
+    name: (v) => v ? "" : "Add your name.",
+    email: (v, el) => !v ? "Add an email address." : el.validity.typeMismatch ? "That doesn't look like an email address." : "",
+    repo: (v) => !v ? "Add the repository URL." : REPO.test(v) ? "" : "Use a URL the source can be cloned from, starting https://, ssh:// or git@.",
+    about: (v) => v ? "" : "Describe what you want to present and why.",
+  };
+  function check() {
+    let first = null;
+    for (const [k, fn] of Object.entries(msg)) {
+      const el = form.elements[k];
+      const m = fn(el.value.trim(), el);
+      document.getElementById(k + "-error").textContent = m;
+      el.setAttribute("aria-invalid", m ? "true" : "false");
+      if (m) el.setAttribute("aria-errormessage", k + "-error"); else el.removeAttribute("aria-errormessage");
+      if (m && !first) first = el;
+    }
+    const len = form.querySelector("input[name=length]:checked");
+    document.getElementById("length-error").textContent = len ? "" : "Choose a length.";
+    // Each radio carries the error too: focus lands on a radio, and that is what a screen reader reads out.
+    form.querySelectorAll("input[name=length]").forEach((r) => {
+      r.setAttribute("aria-invalid", len ? "false" : "true");
+      if (len) r.removeAttribute("aria-describedby"); else r.setAttribute("aria-describedby", "length-error");
+    });
+    document.querySelector(".lengths").setAttribute("aria-invalid", len ? "false" : "true");
+    if (!len && !first) first = form.querySelector("input[name=length]");
+    return first;
+  }
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const bad = check();
+    if (bad) { bad.focus(); return; }
+    const v = (k) => form.elements[k].value.trim();
+    const set = (k, text) => { preview.querySelector(`[data-k="${k}"]`).textContent = text; };
+    set("title", v("title"));
+    set("presenter", `${v("name")} <${v("email")}>`);
+    set("repo", v("repo"));
+    set("length", `${form.querySelector("input[name=length]:checked").value} minutes`);
+    set("about", v("about"));
+    set("questions", v("questions"));
+    const hasQ = Boolean(v("questions"));
+    preview.querySelector('[data-k-label="questions"]').hidden = !hasQ;
+    preview.querySelector('[data-k="questions"]').hidden = !hasQ;
+    form.hidden = true;
+    preview.hidden = false;
+    preview.focus();
+  });
+  document.getElementById("edit").addEventListener("click", () => {
+    preview.hidden = true;
+    form.hidden = false;
+    form.elements.title.focus();
+  });
+})();
+</script>
+
+<footer><div class="wrap">BITS: Bitcoin Infrastructure and Technology Symposium</div></footer>
+</body>
+</html>
